@@ -357,11 +357,25 @@ textarea::placeholder { color: var(--muted); opacity: .7; }
   text-decoration: none;
   transition: border-color .15s, box-shadow .15s, transform .15s;
 }
-.song:hover { border-color: var(--karaoke); box-shadow: var(--shadow); transform: translateY(-1px); }
+a.song:hover { border-color: var(--karaoke); box-shadow: var(--shadow); transform: translateY(-1px); }
 .song .num { flex: none; min-width: 1.6em; color: var(--muted); font: 12px var(--mono); text-align: right; }
 .song .name { flex: 1; min-width: 0; overflow-wrap: anywhere; line-height: 1.45; }
-.song svg { flex: none; width: 15px; height: 15px; color: var(--muted); opacity: 0; transition: opacity .15s; }
-.song:hover svg, .song:focus-visible svg { opacity: 1; color: var(--karaoke); }
+a.song svg { flex: none; width: 15px; height: 15px; color: var(--muted); opacity: 0; transition: opacity .15s; }
+a.song:hover svg, a.song:focus-visible svg { opacity: 1; color: var(--karaoke); }
+.song-actions { display: flex; flex: none; gap: 4px; }
+.song-btn {
+  padding: 3px 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.4;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background .15s, color .15s, border-color .15s;
+}
+.song-btn:first-child { color: var(--karaoke); }
+.song-btn:hover, .song-btn:focus-visible { border-color: var(--karaoke); background: var(--karaoke-soft); color: var(--karaoke); }
 .karaoke-empty { margin: 40px 0; color: var(--muted); text-align: center; }
 
 .footer { display: flex; justify-content: flex-end; padding: 8px 2px 10px; font-size: 12px; }
@@ -430,6 +444,8 @@ dialog::backdrop { background: rgb(10 12 16 / .45); backdrop-filter: blur(2px); 
   textarea, .markdown { padding: 16px; }
   .karaoke-links { padding: 4px 12px 16px; }
   .song-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+  div.song { flex-wrap: wrap; row-gap: 8px; }
+  .song-actions { width: 100%; justify-content: flex-end; }
   .toasts { right: 12px; left: 12px; bottom: 12px; justify-items: stretch; }
 }
 

@@ -262,6 +262,27 @@ function parseKaraoke(text) {
   return groups;
 }
 
+function youtubeSearch(query) {
+  return `https://www.youtube.com/results?search_query=${encodeURIComponent(query)}`;
+}
+
+function songLink(className, href) {
+  const link = document.createElement('a');
+  link.className = className;
+  link.href = href;
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+  return link;
+}
+
+function songButton(label, title, href) {
+  const link = songLink('song-btn', href);
+  link.textContent = label;
+  link.title = title;
+  link.setAttribute('aria-label', title);
+  return link;
+}
+
 function renderSongs() {
   const container = $('karaoke-links');
   container.replaceChildren();
@@ -287,22 +308,34 @@ function renderSongs() {
     }
     const list = document.createElement('ol');
     list.className = 'song-grid';
+    const isEtc = group.title.trim().toUpperCase() === 'ETC';
     group.songs.forEach((song, index) => {
       const item = document.createElement('li');
-      const link = document.createElement('a');
-      link.className = 'song';
-      link.href = `https://www.youtube.com/results?search_query=${encodeURIComponent(`노래방 ${song}`)}`;
-      link.target = '_blank';
-      link.rel = 'noopener noreferrer';
       const num = document.createElement('span');
       num.className = 'num';
       num.textContent = String(index + 1);
       const name = document.createElement('span');
       name.className = 'name';
       name.textContent = song;
-      link.append(num, name);
-      link.insertAdjacentHTML('beforeend', EXTERNAL_ICON);
-      item.append(link);
+
+      if (isEtc) {
+        const link = songLink('song', youtubeSearch(song));
+        link.append(num, name);
+        link.insertAdjacentHTML('beforeend', EXTERNAL_ICON);
+        item.append(link);
+      } else {
+        const card = document.createElement('div');
+        card.className = 'song';
+        const actions = document.createElement('span');
+        actions.className = 'song-actions';
+        actions.append(
+          songButton('노래방', `${song} — YouTube 노래방 검색`, youtubeSearch(`노래방 ${song}`)),
+          songButton('원곡', `${song} — YouTube 검색`, youtubeSearch(song)),
+          songButton('가사', `${song} — Google 가사 검색`, `https://www.google.com/search?q=${encodeURIComponent(`${song} 가사`)}`),
+        );
+        card.append(num, name, actions);
+        item.append(card);
+      }
       list.append(item);
     });
     section.append(list);
